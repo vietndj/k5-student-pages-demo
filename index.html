@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ công cụ học viên K5 — Cài một lần, tự làm ngay</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23F8FAFC'%3EK5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-bg: #ffffff;
+      --ink-sidebar: #f8fafc;
+      --ink-text: #0f172a;
+      --ink-muted: #64748b;
+      --ink-border: #e2e8f0;
+      --ink-hover: #f1f5f9;
+      --font-display: 'Archivo', 'Be Vietnam Pro', -apple-system, sans-serif;
+      --font-heading: 'Be Vietnam Pro', -apple-system, sans-serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 270px;
+      --content-max-width: 740px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; font-size: 16px; }
+    body {
+      background: var(--ink-bg);
+      color: var(--ink-text);
+      font-family: var(--font-body);
+      line-height: 1.78;
+      display: flex;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ink-sidebar {
+      width: var(--sidebar-width);
+      background: var(--ink-sidebar);
+      border-right: 1px solid var(--ink-border);
+      padding: 2rem 1.25rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+    }
+    .ink-brand {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--ink-border);
+    }
+    .ink-toc-list { list-style: none; padding-left: 0; }
+    .ink-toc-list ul { list-style: none; padding-left: 0.9rem; margin-top: 0.3rem; }
+    .ink-toc-list li { margin-bottom: 0.45rem; }
+    .ink-toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+    }
+    .ink-toc-list a:hover, .ink-toc-list a.active {
+      background: var(--ink-hover);
+      color: var(--ink-text);
+      font-weight: 600;
+    }
+    .ink-main-wrapper {
+      flex: 1;
+      padding: 3rem 2rem 5rem;
+      display: flex;
+      justify-content: center;
+    }
+    .ink-content { width: 100%; max-width: var(--content-max-width); }
+    .ink-meta {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hig-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 5px;
+      position: relative;
+      top: -1px;
+      vertical-align: baseline;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.18;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-top: 2.6rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--ink-border);
+    }
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    p { font-size: 1.12rem; margin-bottom: 1.25rem; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 0.75rem 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--ink-sidebar);
+      border: 1px solid var(--ink-border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--ink-hover);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--ink-sidebar);
+      border: 1px solid var(--ink-border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    pre code { background: none; padding: 0; }
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .ink-sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--ink-border); }
+      .spec-grid { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="ink-sidebar">
+    <div class="ink-brand">K5 Studio Pack · v1.0</div>
+    <ul class="ink-toc-list">
+      <li><a href="#tong-quan" class="active">Tổng quan bộ cài</a></li>
+      <li><a href="#nam-viec-lam-duoc-ngay">5 việc làm được ngay</a>
+        <ul>
+          <li><a href="#viec-1-edit-nhanh">1. Edit nhanh theo nhạc</a></li>
+          <li><a href="#viec-2-drive-telegram">2. Tự đẩy Drive & báo điện thoại</a></li>
+          <li><a href="#viec-3-chat-tro-ly">3. Chat qua lại trên Telegram</a></li>
+          <li><a href="#viec-4-trinh-bay-html">4. Xuất HTML lên GitHub Pages</a></li>
+          <li><a href="#viec-5-kich-ban-hoc-gu">5. Viết kịch bản & Học Gu riêng</a></li>
+        </ul>
+      </li>
+      <li><a href="#cau-truc-thu-muc">Cấu trúc thư mục làm việc</a></li>
+      <li><a href="#lenh-cai-va-kiem-tra">Lệnh cài & tự kiểm tra</a></li>
+    </ul>
+  </aside>
+
+  <main class="ink-main-wrapper">
+    <article class="ink-content">
+      <div class="ink-meta">
+        <span class="hig-badge">Bản cài học viên K5</span>
+        <span>Chạy độc lập trên máy cá nhân · Chi phí vận hành 0đ/tháng</span>
+      </div>
+      <h1 id="tong-quan">Bộ cài học viên K5 — Cài một lần, tự làm ngay</h1>
+      <p>Bộ công cụ đóng gói sẵn toàn bộ quy trình từ lúc nảy ra ý tưởng nói chuyện, lên thẻ kịch bản ngoài nắng, dựng nhanh video có phụ đề và nhạc nền, cho tới bước lưu trữ Google Drive và gửi kết quả về điện thoại cá nhân.</p>
+
+      <h2 id="nam-viec-lam-duoc-ngay">5 việc học viên tự làm được ngay sau khi cài</h2>
+
+      <h3 id="viec-1-edit-nhanh">1. Edit nhanh từ một hoặc nhiều đoạn quay thô</h3>
+      <div class="spec-grid">
+        <div><span class="hig-badge">Đầu vào</span></div>
+        <div>Thả 1 clip nói liên tục, 1 clip nhiều góc hoặc cả thư mục cảnh chính kèm cảnh trám vào <code>01_Quay_Tho</code>.</div>
+        <div><span class="hig-badge">Tự động xử lý</span></div>
+        <div>Nhận diện giọng tiếng Việt trên máy, cắt khoảng nghỉ dài, lên phụ đề 2 dòng nhấn chữ đang nói, chèn cảnh trám hoặc cắt khớp phách nhạc.</div>
+        <div><span class="hig-badge">Âm thanh</span></div>
+        <div>Kết nối chỉ đọc vào danh mục 120 bản nhạc nền và 156 hiệu ứng âm thanh, tự cân bằng âm lượng chuẩn <code>-16 LUFS</code>.</div>
+      </div>
+
+      <h3 id="viec-2-drive-telegram">2. Dựng xong tự tải lên Google Drive và báo về Telegram</h3>
+      <p>Mỗi file thành phẩm xuất ra ở <code>03_Thanh_Pham</code> được tự động đồng bộ lên Google Drive cá nhân của chủ máy, lấy đường dẫn chia sẻ và bắn thông báo kèm bản xem nhanh thẳng vào Bot Telegram riêng.</p>
+
+      <h3 id="viec-3-chat-tro-ly">3. Nhắn việc qua lại trên Telegram từ bất kỳ đâu</h3>
+      <p>Khi đi ra ngoài, mở Bot Telegram cá nhân để nhắn chữ, giữ nút ghi âm nói yêu cầu hoặc dán đường dẫn Google Drive. Dịch vụ chạy ngầm trên máy tính ở nhà tự nhận việc và trả kết quả về khung chat.</p>
+
+      <h3 id="viec-4-trinh-bay-html">4. Trình bày tài liệu & kịch bản lên GitHub Pages cá nhân</h3>
+      <p>Chuyển mọi bài viết, ghi chú nghề hoặc kịch bản sang trang HTML hai cột mục lục cố định, sử dụng bộ font tiếng Việt giấy phép mở <code>SIL OFL</code> và xuất bản thẳng lên GitHub Pages cá nhân với đường dẫn đọc trên mọi thiết bị.</p>
+
+      <h3 id="viec-5-kich-ban-hoc-gu">5. Viết kịch bản nói tự do & Học Gu theo tên riêng</h3>
+      <div class="spec-grid">
+        <div><span class="hig-badge">Cá nhân hóa</span></div>
+        <div>Lần đầu hỏi tên và cách xưng hô, lưu vào hồ sơ máy để toàn bộ 5 kỹ năng gọi đúng tên chủ máy.</div>
+        <div><span class="hig-badge">Hỏi gợi mở</span></div>
+        <div>Khi gõ <code>"viết cho tôi một kịch bản..."</code>, máy hỏi lần lượt 6 câu hỏi lấy chất liệu thật rồi dựng kịch bản nói tự do 5 chặng, khối lựa chọn <code>M / L / K</code> và bảng gợi ý cảnh trám cần quay.</div>
+        <div><span class="hig-badge">Tự học Gu</span></div>
+        <div>Lọc sạch hơn 155 từ sáo rỗng, xuất bản HTML để đọc khi quay và hỏi lưu thói quen dùng từ vào <code>GU_&lt;Tên&gt;.md</code> cho các bài tiếp theo.</div>
+      </div>
+
+      <h2 id="cau-truc-thu-muc">Cấu trúc thư mục ngoài màn hình Desktop</h2>
+      <div class="spec-grid">
+        <div><span class="hig-badge">01_Quay_Tho</span></div>
+        <div>Nơi thả video quay từ điện thoại hoặc máy ảnh vào để dựng.</div>
+        <div><span class="hig-badge">02_Tu_Telegram</span></div>
+        <div>Nơi máy tự lưu video, ảnh và ghi âm gửi từ điện thoại qua Telegram.</div>
+        <div><span class="hig-badge">03_Thanh_Pham</span></div>
+        <div>Nơi chứa video <code>.mp4</code> hoàn chỉnh kèm báo cáo kiểm định âm thanh.</div>
+        <div><span class="hig-badge">04_Kich_Ban_HTML</span></div>
+        <div>Nơi lưu kịch bản nói tự do, trang <code>.html</code> đọc khi quay và sổ văn phong <code>GU_&lt;Tên&gt;.md</code>.</div>
+      </div>
+
+      <h2 id="lenh-cai-va-kiem-tra">Lệnh cài đặt và tự kiểm tra</h2>
+      <pre><code>bash cai_dat.sh
+bash kiem_tra.sh</code></pre>
+    </article>
+  </main>
+  <script>
+    const links = Array.from(document.querySelectorAll('.ink-toc-list a'));
+    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let cur = targets[0];
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top <= 120) cur = el;
+      }
+      if (cur) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
